@@ -1,14 +1,14 @@
-import readline from 'readline'
+import readline from 'readline';
+import { getAllMovie,getMovieByID,createNewMovie} from './services/movie.service.js';
 
 
-
-const rl = readline.createInterFace({
+const rl = readline.createInterface({
     input: process.stdin,
     output: process.stdout
 });
 
 
-function getInput(quary){
+export function getInput(quary){
     return new Promise(resolve=>rl.question(quary,resolve))
 }
 
@@ -31,10 +31,13 @@ async function menuHandler(){
         userChoice = await getInput(desplay);
         switch(userChoice){
             case '1':
+                await getAllMovie();
                 break;
             case '2':
+                await getMovieByID();
                 break;
             case '3':
+                await createNewMovie();
                 break;
             case '4':
                 break;
@@ -57,3 +60,4 @@ async function menuHandler(){
     rl.close();
 }
 
+menuHandler();
