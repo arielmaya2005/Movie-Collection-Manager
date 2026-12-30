@@ -1,5 +1,5 @@
 import readline from 'readline';
-import { getAllMovie,getMovieByID,createNewMovie} from './services/movie.service.js';
+import { getAllMovie,getMovieByID,createNewMovie,deleteMovie,updateRate,SearchByTitle,sortByGenre,showStatistics} from './services/movie.service.js';
 
 
 const rl = readline.createInterface({
@@ -40,14 +40,19 @@ async function menuHandler(){
                 await createNewMovie();
                 break;
             case '4':
+                await deleteMovie();
                 break;
             case '5':
+                await updateRate();
                 break;
             case '6':
+                await SearchByTitle();
                 break;
             case '7':
+                await sortByGenre();
                 break;
             case '8':
+                await showStatistics()
                 break;
             case '9':
                 break

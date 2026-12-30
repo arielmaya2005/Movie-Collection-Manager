@@ -1,4 +1,3 @@
-import { resolve } from 'dns';
 import fs from 'fs';
 
 export function readFromJson(){
@@ -9,5 +8,11 @@ export function readFromJson(){
 export async function writeToJson(movie){
     let movies = await readFromJson();
     movies.splice(movies.length,0,movie)
-    fs.writeFile('data/movies.json',JSON.stringify(movie))
+    fs.writeFile('data/movies.json',JSON.stringify(movies),()=> null);
+}
+
+
+export async function updateJson(movies){
+    fs.writeFile('data/movies.json',JSON.stringify(movies),()=> null);
+
 }
